@@ -27,14 +27,8 @@ auth = HTTPBasicAuth()
 users = {}
 
 auth_users = {
-    "admin": {
-        "password_hash": generate_password_hash("adminpass"),
-        "role": "admin",
-    },
-    "alice": {
-        "password_hash": generate_password_hash("alicepass"),
-        "role": "user",
-    },
+    "user1": {"username": "user1", "password": generate_password_hash("password"), "role": "user"},
+    "admin1": {"username": "admin1", "password": generate_password_hash("password"), "role": "admin"}
 }
 
 
