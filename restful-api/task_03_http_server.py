@@ -21,13 +21,13 @@ class my_server(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _not_found(self):
-        message = b"Endpoint not found"
+    def not_found(self):
+        message = b"Page not found"
 
         self.send_response(404)
         self.send_header("Content-Type", "text/plain")
         self.send_header("Content-Length", str(len(message)))
-        self.headers()
+        self.end_headers()
         self.wfile.write(message)
 
     def do_GET(self):
@@ -42,7 +42,7 @@ class my_server(BaseHTTPRequestHandler):
         elif self.path == "/info":
             self._send_json({"version": "1.0", "description": "A simple API built with http.server"})
         else:
-            self._not_found()
+            self.not_found()
 
 if __name__ == "__main__":
     server = HTTPServer(("127.0.0.1", 8000), my_server)
